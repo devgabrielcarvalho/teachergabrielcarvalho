@@ -1,0 +1,75 @@
+const socialProofNames = ['Mariana S.', 'João Paulo', 'Larissa M.', 'Carlos T.', 'Ana P.', 'Felipe R.', 'Beatriz L.', 'Roberto G.'];
+const socialProofActions = ['agendou um café virtual', 'iniciou o teste de nível', 'começou o curso gravado', 'marcou uma aula experimental', 'se inscreveu no programa'];
+
+function startCountdown() {
+  const STORAGE_KEY = 'oak_countdown_deadline';
+  const DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 dias
+
+  // Recuperar ou criar o deadline
+  let deadline = parseInt(localStorage.getItem(STORAGE_KEY));
+  if (!deadline || isNaN(deadline) || deadline < Date.now()) {
+    // Se não existe ou já expirou, criar novo deadline de 7 dias
+    deadline = Date.now() + DURATION_MS;
+    localStorage.setItem(STORAGE_KEY, deadline.toString());
+  }
+
+  function updateTimer() {
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) {
+      // Timer expirou: reiniciar para mais 7 dias
+      deadline = Date.now() + DURATION_MS;
+      localStorage.setItem(STORAGE_KEY, deadline.toString());
+      return;
+    }
+
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+    if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+    if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+    if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+  }
+
+  updateTimer();
+  setInterval(updateTimer, 1000);
+}
+
+function showSocialProof() {
+  const container = document.getElementById('socialProofContainer');
+  if (!container) return;
+
+  const name = socialProofNames[Math.floor(Math.random() * socialProofNames.length)];
+  const action = socialProofActions[Math.floor(Math.random() * socialProofActions.length)];
+
+  const notification = document.createElement('div');
+  notification.className = 'social-proof-notification';
+  notification.innerHTML = `
+    <div class="social-proof-icon">✅</div>
+    <div class="social-proof-text">${name} ${action}</div>
+    <div class="social-proof-subtext">Há alguns segundos</div>
+  `;
+  container.appendChild(notification);
+
+  setTimeout(() => {
+    notification.classList.add('removing');
+    setTimeout(() => notification.remove(), 400);
+  }, 5000);
+}
+
+function startSocialProofNotifications() {
+  showSocialProof();
+  setInterval(showSocialProof, 60000);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  startCountdown();
+  startSocialProofNotifications();
+});

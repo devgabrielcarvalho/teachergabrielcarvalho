@@ -1,0 +1,543 @@
+// ===== DADOS DO TESTE DE NÍVEL =====
+const testLevels = {
+  beginner: {
+    level: "Iniciante",
+    color: "#10b981",
+    unlocked: true,
+    questions: [
+      {
+        id: 1,
+        question: "What is your name?",
+        type: "multiple",
+        options: ["Qual é seu nome?", "Onde você mora?", "Como você está?"],
+        correct: 0,
+        explanation: "'What is your name?' é a pergunta correta para saber o nome de alguém. 'Where do you live?' pergunta onde você mora, e 'How are you?' pergunta como você está."
+      },
+      {
+        id: 2,
+        question: "I ___ from Brazil.",
+        type: "multiple",
+        options: ["am", "is", "are"],
+        correct: 0,
+        explanation: "Usamos 'am' com 'I' (primeira pessoa do singular). 'is' é para 'he/she/it' e 'are' para 'you/we/they'. Exemplo: I am from Brazil."
+      },
+      {
+        id: 3,
+        question: "Traduzir: Olá",
+        type: "multiple",
+        options: ["Hello", "Goodbye", "Thanks"],
+        correct: 0,
+        explanation: "'Hello' significa 'Olá'. 'Goodbye' significa 'Adeus' e 'Thanks' significa 'Obrigado'. Essas são as saudações básicas em inglês."
+      },
+      {
+        id: 4,
+        question: "How are you?",
+        type: "multiple",
+        options: ["Como você está?", "Qual é seu nome?", "De onde você é?"],
+        correct: 0,
+        explanation: "'How are you?' pergunta como você está. É uma das perguntas mais comuns para iniciar uma conversa em inglês. Respostas comuns: 'I'm fine, thank you!'"
+      },
+      {
+        id: 5,
+        question: "She ___ a teacher.",
+        type: "multiple",
+        options: ["am", "is", "are"],
+        correct: 1,
+        explanation: "Com 'She' (terceira pessoa do singular feminino), usamos 'is'. Exemplo: She is a teacher (Ela é uma professora). 'am' é para 'I' e 'are' para 'you/we/they'."
+      },
+      {
+        id: 6,
+        question: "Traduzir: Muito prazer",
+        type: "multiple",
+        options: ["Nice to meet you", "How are you?", "What is your name?"],
+        correct: 0,
+        explanation: "'Nice to meet you' significa 'Muito prazer'. É a expressão padrão para cumprimentar alguém pela primeira vez em inglês."
+      },
+      {
+        id: 7,
+        question: "They ___ students.",
+        type: "multiple",
+        options: ["is", "are", "am"],
+        correct: 1,
+        explanation: "Com 'They' (terceira pessoa do plural), usamos 'are'. Exemplo: They are students (Eles são estudantes). 'is' é para 'he/she/it' e 'am' para 'I'."
+      }
+    ]
+  },
+  intermediate: {
+    level: "Intermediário",
+    color: "#f59e0b",
+    unlocked: false,
+    questions: [
+      {
+        id: 1,
+        question: "I ___ to Paris three times.",
+        type: "multiple",
+        options: ["have been", "was", "went"],
+        correct: 0,
+        explanation: "Usamos 'have been' (Present Perfect) para experiências que aconteceram em um período de tempo não especificado. 'was' e 'went' são passado simples, que indicaria um momento específico."
+      },
+      {
+        id: 2,
+        question: "She ___ English for five years.",
+        type: "multiple",
+        options: ["studies", "has studied", "studied"],
+        correct: 1,
+        explanation: "'Has studied' (Present Perfect) indica uma ação que começou no passado e continua até agora. 'studies' é presente simples e 'studied' é passado simples."
+      },
+      {
+        id: 3,
+        question: "Traduzir: Ele já comeu?",
+        type: "multiple",
+        options: ["Has he eaten?", "Did he eat?", "Does he eat?"],
+        correct: 0,
+        explanation: "'Has he eaten?' (Present Perfect) pergunta se ele já comeu em algum momento. 'Did he eat?' pergunta sobre um tempo específico no passado."
+      },
+      {
+        id: 4,
+        question: "When I arrived, they ___ dinner.",
+        type: "multiple",
+        options: ["ate", "were eating", "have eaten"],
+        correct: 1,
+        explanation: "'Were eating' (Past Continuous) indica uma ação em progresso no passado. Quando você chegou, eles estavam no meio de comer. 'ate' é passado simples e 'have eaten' é presente perfeito."
+      },
+      {
+        id: 5,
+        question: "I ___ my keys. I can't find them.",
+        type: "multiple",
+        options: ["lost", "have lost", "am losing"],
+        correct: 1,
+        explanation: "'Have lost' (Present Perfect) indica uma ação recente com efeito no presente (você não tem as chaves agora). 'lost' seria passado simples sem conexão com o presente."
+      },
+      {
+        id: 6,
+        question: "Traduzir: Eles têm vivido aqui por 10 anos.",
+        type: "multiple",
+        options: ["They have lived here for 10 years", "They lived here for 10 years", "They are living here for 10 years"],
+        correct: 0,
+        explanation: "'Have lived' (Present Perfect) com 'for' indica duração de uma ação que começou no passado e continua. 'lived' seria passado simples e 'are living' seria presente contínuo."
+      },
+      {
+        id: 7,
+        question: "By the time you arrive, I ___ dinner.",
+        type: "multiple",
+        options: ["will finish", "will have finished", "am finishing"],
+        correct: 1,
+        explanation: "'Will have finished' (Future Perfect) indica que a ação estará completa antes de outro evento futuro. Quando você chegar, a janta já estará pronta."
+      }
+    ]
+  },
+  advanced: {
+    level: "Avançado",
+    color: "#ef4444",
+    unlocked: false,
+    questions: [
+      {
+        id: 1,
+        question: "By next year, I ___ here for five years.",
+        type: "multiple",
+        options: ["will have been working", "have been working", "am working"],
+        correct: 0,
+        explanation: "'Will have been working' (Future Perfect Continuous) indica uma ação contínua que estará completa em um ponto futuro. Você começou e continuará até o próximo ano."
+      },
+      {
+        id: 2,
+        question: "If I ___ known about the meeting, I would have attended.",
+        type: "multiple",
+        options: ["had", "have", "would have"],
+        correct: 0,
+        explanation: "3rd Conditional: 'If I had known' (Past Perfect) expressa uma condição hipotética no passado. Se você tivesse sabido, teria ido. Estrutura: If + Past Perfect, would have + Past Participle."
+      },
+      {
+        id: 3,
+        question: "Traduzir: Se ele tivesse estudado mais, teria passado no exame.",
+        type: "multiple",
+        options: ["If he had studied more, he would have passed the exam", "If he studies more, he will pass the exam", "If he had studied, he passed the exam"],
+        correct: 0,
+        explanation: "3rd Conditional em inglês: 'If he had studied more, he would have passed the exam'. Expressa uma situação hipotética no passado que não aconteceu."
+      },
+      {
+        id: 4,
+        question: "She ___ on this project for three months when the deadline arrived.",
+        type: "multiple",
+        options: ["has been working", "had been working", "is working"],
+        correct: 1,
+        explanation: "'Had been working' (Past Perfect Continuous) indica uma ação contínua no passado que foi interrompida. Ela trabalhou por três meses antes do prazo chegar."
+      },
+      {
+        id: 5,
+        question: "If you ___ harder, you would achieve your goals.",
+        type: "multiple",
+        options: ["worked", "had worked", "would work"],
+        correct: 0,
+        explanation: "2nd Conditional (situação hipotética presente): 'If you worked harder' (Simple Past). Expressa uma condição improvável no presente. Estrutura: If + Simple Past, would + infinitive."
+      },
+      {
+        id: 6,
+        question: "Traduzir: Ele tinha estado doente por uma semana antes de se recuperar.",
+        type: "multiple",
+        options: ["He had been ill for a week before he recovered", "He has been ill for a week before he recovers", "He was ill for a week before he recovered"],
+        correct: 0,
+        explanation: "'Had been ill' (Past Perfect Continuous) indica uma ação contínua no passado. Ele estava doente continuamente por uma semana antes de se recuperar."
+      },
+      {
+        id: 7,
+        question: "By the time she retires, she ___ in this company for 40 years.",
+        type: "multiple",
+        options: ["will have worked", "will have been working", "has been working"],
+        correct: 1,
+        explanation: "'Will have been working' (Future Perfect Continuous) enfatiza a duração contínua de uma ação até um ponto futuro. Ela trabalhará continuamente por 40 anos até se aposentar."
+      }
+    ]
+  }
+};
+
+// ===== VARIÁVEIS GLOBAIS =====
+let currentLevel = null;
+let currentQuestion = 0;
+let correctAnswers = 0;
+let completedLevels = [];
+
+// Chave para leads do teste
+const TEST_LEADS_KEY = 'oak_test_leads';
+
+// ===== INICIALIZAR =====
+function initializeTest() {
+  showLevelSelection();
+}
+
+// ===== SELEÇÃO DE NÍVEIS =====
+function showLevelSelection() {
+  const container = document.getElementById("gameContainer");
+  let html = '';
+
+  ['beginner', 'intermediate', 'advanced'].forEach(levelKey => {
+    const levelData = testLevels[levelKey];
+    const isCompleted = completedLevels.includes(levelKey);
+    const isLocked = !levelData.unlocked && !isCompleted;
+    const icon = levelKey === 'beginner' ? '🌱' : levelKey === 'intermediate' ? '🚀' : '🏆';
+    const completedBadge = isCompleted
+      ? '<div class="level-completed-badge">✓ Concluído</div>'
+      : '';
+    const lockBadge = isLocked
+      ? '<div class="level-lock-badge">🔒 Bloqueado</div>'
+      : '';
+
+    html += `
+      <div class="level-card ${levelKey}-card ${isLocked ? 'level-locked' : ''} ${isCompleted ? 'level-done' : ''}"
+           onclick="startLevel('${levelKey}')"
+           style="cursor: ${isLocked ? 'not-allowed' : 'pointer'};">
+        <div class="level-icon">${icon}</div>
+        <h3>${levelData.level}</h3>
+        <p>${levelKey === 'beginner' ? 'Vocabulário básico e estruturas simples' : levelKey === 'intermediate' ? 'Tempos verbais e expressões mais complexas' : 'Present Perfect, Conditionals e Continuous'}</p>
+        <div class="level-badge">${levelData.questions.length} questões</div>
+        ${completedBadge}${lockBadge}
+      </div>
+    `;
+  });
+
+  container.innerHTML = `
+    <div class="test-level-selection">
+      <div class="test-header">
+        <h1>📚 Teste seu inglês</h1>
+        <p>Descubra seu nível de proficiência em inglês</p>
+      </div>
+      <div class="level-cards-container">${html}</div>
+      <p class="test-info">✅ Complete o nível <strong>Iniciante</strong> para desbloquear os próximos!</p>
+    </div>
+  `;
+}
+
+// ===== INICIAR NÍVEL =====
+function startLevel(levelKey) {
+  const levelData = testLevels[levelKey];
+
+  if (!levelData.unlocked && !completedLevels.includes(levelKey)) {
+    const container = document.getElementById("gameContainer");
+    const requiredLevel = completedLevels.length === 0 ? 'Iniciante' : 'Intermediário';
+    container.innerHTML = `
+      <div class="test-locked-msg">
+        <div class="locked-icon">🔒</div>
+        <h2>Nível Bloqueado</h2>
+        <p>Complete o nível <strong>${requiredLevel}</strong> primeiro para desbloquear este nível!</p>
+        <button class="btn-back-levels" onclick="showLevelSelection()">← Voltar aos Níveis</button>
+      </div>
+    `;
+    return;
+  }
+
+  currentLevel = levelKey;
+  currentQuestion = 0;
+  correctAnswers = 0;
+  showQuestion();
+}
+
+// ===== MOSTRAR PERGUNTA COM BARRA DE PROGRESSO APRIMORADA =====
+function showQuestion() {
+  const levelData = testLevels[currentLevel];
+  const question = levelData.questions[currentQuestion];
+  const container = document.getElementById("gameContainer");
+  const totalQuestions = levelData.questions.length;
+  const progressPercent = (currentQuestion / totalQuestions) * 100;
+  const questionNumber = currentQuestion + 1;
+
+  // Gerar os marcadores de etapas
+  let stepsHtml = '';
+  for (let i = 0; i < totalQuestions; i++) {
+    let stepClass = 'step-pending';
+    let stepStyle = '';
+    let stepContent = i + 1;
+    if (i < currentQuestion) {
+      stepClass = 'step-done';
+      stepStyle = `background-color: ${levelData.color}; border-color: ${levelData.color}; color: #fff;`;
+      stepContent = '✓';
+    } else if (i === currentQuestion) {
+      stepClass = 'step-current';
+      stepStyle = `border-color: ${levelData.color}; color: ${levelData.color}; font-weight: 700;`;
+    }
+    stepsHtml += `<div class="progress-step ${stepClass}" style="${stepStyle}">${stepContent}</div>`;
+  }
+
+  let html = `
+    <div class="test-progress-wrapper">
+      <div class="test-progress-header">
+        <span class="test-level-badge-inline" style="background-color: ${levelData.color}">${levelData.level}</span>
+        <span class="test-progress-text">Pergunta <strong>${questionNumber}</strong> de <strong>${totalQuestions}</strong></span>
+      </div>
+      <div class="test-progress-bar-outer">
+        <div class="test-progress-bar-inner" style="width: ${progressPercent}%; background-color: ${levelData.color}; transition: width 0.4s ease;"></div>
+      </div>
+      <div class="test-progress-steps">${stepsHtml}</div>
+    </div>
+    <div class="test-question-container">
+      <h2 class="test-question">${question.question}</h2>
+      <div class="test-options">
+  `;
+
+  question.options.forEach((option, index) => {
+    html += `
+      <button class="test-option-btn" onclick="selectAnswer(${index}, '${question.explanation.replace(/'/g, "\\'")}')">
+        <span class="option-letter">${String.fromCharCode(65 + index)}</span>
+        <span>${option}</span>
+      </button>
+    `;
+  });
+
+  html += `
+      </div>
+    </div>
+  `;
+  container.innerHTML = html;
+}
+
+// ===== SELECIONAR RESPOSTA =====
+function selectAnswer(selectedIndex, explanation) {
+  const levelData = testLevels[currentLevel];
+  const question = levelData.questions[currentQuestion];
+  const isCorrect = selectedIndex === question.correct;
+
+  if (isCorrect) correctAnswers++;
+
+  const allBtns = document.querySelectorAll('.test-option-btn');
+  allBtns.forEach((btn, idx) => {
+    btn.disabled = true;
+    btn.style.pointerEvents = 'none';
+    if (idx === selectedIndex) {
+      if (isCorrect) {
+        btn.style.background = '#d1fae5';
+        btn.style.borderColor = '#10b981';
+        btn.style.color = '#065f46';
+      } else {
+        btn.style.background = '#fee2e2';
+        btn.style.borderColor = '#ef4444';
+        btn.style.color = '#991b1b';
+      }
+    } else if (idx === question.correct) {
+      btn.style.background = '#d1fae5';
+      btn.style.borderColor = '#10b981';
+      btn.style.color = '#065f46';
+    }
+  });
+
+  setTimeout(() => {
+    showExplanation(isCorrect, explanation);
+  }, 400);
+}
+
+// ===== MOSTRAR EXPLICAÇÃO =====
+function showExplanation(isCorrect, explanation) {
+  const modal = document.getElementById("explanationModal");
+  const header = modal.querySelector(".explanation-header");
+  const body = modal.querySelector(".explanation-body");
+  header.innerHTML = `<h3>${isCorrect ? '✅ Correto!' : '❌ Incorreto'}</h3>`;
+  body.innerHTML = `<p class="explanation-text">${explanation}</p>`;
+  modal.classList.add("show");
+}
+
+// ===== PRÓXIMA PERGUNTA =====
+function nextQuestion() {
+  const explanationModal = document.getElementById("explanationModal");
+  explanationModal.classList.remove("show");
+
+  const levelData = testLevels[currentLevel];
+  currentQuestion++;
+
+  if (currentQuestion < levelData.questions.length) {
+    showQuestion();
+  } else {
+    // Antes de mostrar resultado, capturar lead
+    showLeadCapture();
+  }
+}
+
+// ===== CAPTURA DE LEAD ANTES DO RESULTADO =====
+function showLeadCapture() {
+  const container = document.getElementById("gameContainer");
+
+  container.innerHTML = `
+    <div class="test-lead-capture">
+      <div class="lead-capture-icon">🎯</div>
+      <h2>Seu resultado está pronto!</h2>
+      <p>Preencha abaixo para ver sua avaliação completa e receber dicas personalizadas para o seu nível de inglês.</p>
+      <div class="lead-form">
+        <div class="lead-form-group">
+          <label for="leadName">👤 Nome completo</label>
+          <input type="text" id="leadName" placeholder="Ex: João Silva" autocomplete="name" />
+        </div>
+        <div class="lead-form-group">
+          <label for="leadWhatsapp">📱 WhatsApp</label>
+          <input type="tel" id="leadWhatsapp" placeholder="Ex: (35) 99999-9999" autocomplete="tel" />
+        </div>
+        <button class="btn-see-result" onclick="submitLeadAndShowResult()">
+          Ver meu resultado →
+        </button>
+        <button class="btn-skip-lead" onclick="showResults(null)">
+          Pular e ver resultado sem dicas personalizadas
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+// ===== SALVAR LEAD E MOSTRAR RESULTADO =====
+function submitLeadAndShowResult() {
+  const nameInput = document.getElementById('leadName');
+  const whatsappInput = document.getElementById('leadWhatsapp');
+  const name = nameInput.value.trim();
+  const whatsapp = whatsappInput.value.trim();
+
+  // Validação
+  let valid = true;
+  if (!name) {
+    nameInput.style.borderColor = '#ef4444';
+    nameInput.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.15)';
+    valid = false;
+  } else {
+    nameInput.style.borderColor = '#10b981';
+    nameInput.style.boxShadow = '0 0 0 3px rgba(16,185,129,0.15)';
+  }
+  if (!whatsapp) {
+    whatsappInput.style.borderColor = '#ef4444';
+    whatsappInput.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.15)';
+    valid = false;
+  } else {
+    whatsappInput.style.borderColor = '#10b981';
+    whatsappInput.style.boxShadow = '0 0 0 3px rgba(16,185,129,0.15)';
+  }
+  if (!valid) return;
+
+  // Salvar lead no localStorage
+  const levelData = testLevels[currentLevel];
+  const percentage = Math.round((correctAnswers / levelData.questions.length) * 100);
+  const leads = JSON.parse(localStorage.getItem(TEST_LEADS_KEY) || '[]');
+  leads.push({
+    name,
+    whatsapp,
+    level: currentLevel,
+    levelName: levelData.level,
+    score: percentage,
+    correct: correctAnswers,
+    total: levelData.questions.length,
+    date: new Date().toLocaleString('pt-BR')
+  });
+  localStorage.setItem(TEST_LEADS_KEY, JSON.stringify(leads));
+
+  showResults(name);
+}
+
+// ===== MOSTRAR RESULTADOS =====
+function showResults(userName) {
+  const levelData = testLevels[currentLevel];
+  const percentage = Math.round((correctAnswers / levelData.questions.length) * 100);
+  const container = document.getElementById("gameContainer");
+
+  if (!completedLevels.includes(currentLevel)) {
+    completedLevels.push(currentLevel);
+  }
+
+  // Desbloquear próximo nível
+  let nextLevel = null;
+  if (currentLevel === 'beginner') {
+    testLevels.intermediate.unlocked = true;
+    nextLevel = 'intermediate';
+  } else if (currentLevel === 'intermediate') {
+    testLevels.advanced.unlocked = true;
+    nextLevel = 'advanced';
+  }
+
+  // Mensagem e dica personalizada por pontuação
+  let resultEmoji, resultMessage, resultTip;
+  const firstName = userName ? userName.split(' ')[0] : null;
+
+  if (percentage >= 85) {
+    resultEmoji = '🏆';
+    resultMessage = `Excelente! Você domina o nível ${levelData.level}!`;
+    resultTip = firstName
+      ? `${firstName}, seu inglês está muito bom! Você está pronto para avançar.`
+      : 'Seu inglês está muito bom! Você está pronto para avançar.';
+  } else if (percentage >= 60) {
+    resultEmoji = '👍';
+    resultMessage = `Bom trabalho! Você tem uma boa base no nível ${levelData.level}.`;
+    resultTip = firstName
+      ? `${firstName}, você está no caminho certo! Com prática constante, vai dominar este nível.`
+      : 'Você está no caminho certo! Com prática constante, vai dominar este nível.';
+  } else {
+    resultEmoji = '💪';
+    resultMessage = `Continue praticando! Você acertou ${correctAnswers} de ${levelData.questions.length} questões.`;
+    resultTip = firstName
+      ? `${firstName}, não desanime! Cada erro é uma oportunidade de aprendizado. Tente novamente!`
+      : 'Não desanime! Cada erro é uma oportunidade de aprendizado. Tente novamente!';
+  }
+
+  const scoreColor = percentage >= 85 ? '#10b981' : percentage >= 60 ? '#f59e0b' : '#ef4444';
+  const waText = encodeURIComponent(`Olá Teacher Gabriel! Fiz o teste de nível ${levelData.level} e obtive ${percentage}% de acerto (${correctAnswers}/${levelData.questions.length}). Gostaria de saber mais sobre as aulas!`);
+
+  container.innerHTML = `
+    <div class="test-results">
+      <div class="result-emoji">${resultEmoji}</div>
+      <h2>Seus Resultados — ${levelData.level}</h2>
+      <div class="score-circle" style="border-color: ${scoreColor}">
+        <div class="score-percentage" style="color: ${scoreColor}">${percentage}%</div>
+        <div class="score-detail">${correctAnswers}/${levelData.questions.length} acertos</div>
+      </div>
+      <p class="result-message">${resultMessage}</p>
+      <p class="result-tip">${resultTip}</p>
+      <div class="result-actions">
+        <a href="https://wa.me/5535992087590?text=${waText}" target="_blank" class="btn-whatsapp-result">
+          📱 Agendar Café Virtual Gratuito
+        </a>
+        ${nextLevel ? `
+          <button class="btn-try-another" onclick="startLevel('${nextLevel}')">
+            Tentar Nível ${testLevels[nextLevel].level} →
+          </button>
+        ` : `
+          <button class="btn-try-another" onclick="showLevelSelection()">
+            ← Voltar aos Níveis
+          </button>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+// ===== INICIALIZAR QUANDO A PÁGINA CARREGAR =====
+document.addEventListener('DOMContentLoaded', initializeTest);
